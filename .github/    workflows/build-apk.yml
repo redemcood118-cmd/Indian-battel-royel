@@ -1,0 +1,15 @@
+
+      - name: Extract Game ZIP
+        run: |
+          ZIP="indian-battle-royale-house-detail.zip"
+
+          if [ ! -f "$ZIP" ]; then
+            echo "ERROR: ZIP file not found: $ZIP"
+            exit 1
+          fi
+
+          mkdir -p extracted
+          unzip -q "$ZIP" -d extracted
+
+          echo "ZIP extracted successfully!"
+          find extracted -maxdepth 3 -type f | head -100
